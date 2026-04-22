@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>无期迷途 · 禁闭者人格测试</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0e14 0%, #1a1f2a 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', 'Roboto', system-ui, 'Helvetica Neue', sans-serif;
+      padding: 16px;
+      margin: 0;
+      color: #e3e6ed;
+    }
+
+    .test-container {
+      max-width: 750px;
+      width: 100%;
+      background: rgba(22, 28, 40, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(220, 180, 100, 0.25);
+      border-radius: 36px;
+      padding: 28px 24px 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px #3a2e1f inset;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-align: center;
+      color: #f3e7c4;
+      text-shadow: 0 0 8px #b78a3f, 0 2px 4px #00000080;
+      margin-top: -8px;
+      margin-bottom: 6px;
+      font-family: 'Cinzel', 'Times New Roman', serif;
+      word-break: break-word;
+    }
+
+    .subhead {
+      text-align: center;
+      font-size: 1rem;
+      color: #b9af9a;
+      border-bottom: 1px dashed #5f5340;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .progress-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: #2a2f3c;
+      border-radius: 20px;
+      box-shadow: inset 0 1px 3px #000000;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 6px;
+      background: linear-gradient(90deg, #d4af37, #f5e7b2, #d4af37);
+      border-radius: 20px;
+      box-shadow: 0 0 8px #eebb55;
+      transition: width 0.25s ease;
+    }
+
+    .question-counter {
+      font-weight: 600;
+      color: #e7dcc0;
+      min-width: 70px;
+      text-align: right;
+      font-size: 1.1rem;
+    }
+
+    .question-card {
+      background: #1c2332c9;
+      border-radius: 28px;
+      padding: 24px 22px;
+      margin-bottom: 24px;
+      border: 1px solid #4f4332;
+      box-shadow: 0 8px 0 #0f1219;
+    }
+
+    .question-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 28px;
+      color: #f0e7d6;
+      text-shadow: 0 2px 3px black;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-btn {
+      background: #252e40;
+      border: 1.5px solid #5b4d38;
+      border-radius: 60px;
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #e7ddce;
+      text-align: left;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.18s;
+      box-shadow: 0 4px 0 #0e1219;
+      letter-spacing: 0.3px;
+      line-height: 1.4;
+    }
+
+    .option-btn:hover {
+      background: #31435e;
+      border-color: #c2a15b;
+      color: #fff3db;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #0e1219, 0 0 12px #b4945090;
+    }
+
+    .option-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0e1219;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: #30384b;
+      border: none;
+      border-bottom: 3px solid #0d121c;
+      color: #f2e5d2;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 40px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: 0.15s;
+      box-shadow: 0 4px 0 #0f131c;
+      letter-spacing: 1px;
+      flex: 1;
+      text-align: center;
+      border: 1px solid #6a5d48;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0f131c;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      transform: none;
+      pointer-events: none;
+      filter: grayscale(0.6);
+    }
+
+    .result-panel {
+      background: #1b2330e0;
+      border-radius: 28px;
+      padding: 24px 20px;
+      border: 1px solid #baa064;
+      box-shadow: inset 0 0 10px #00000055, 0 10px 20px #0000004d;
+    }
+
+    .character-name {
+      font-size: 2.8rem;
+      font-weight: 700;
+      text-align: center;
+      color: #fad98b;
+      text-shadow: 0 0 12px #e0a82b;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .character-title {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #cfc19b;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #6b5e48;
+      padding-bottom: 12px;
+    }
+
+    .character-desc {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 20px 0 18px;
+      color: #dfd9cd;
+    }
+
+    .trait-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 16px;
+    }
+
+    .tag {
+      background: #2f3b4b;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      border: 1px solid #a58d64;
+      color: #f3e1ba;
+    }
+
+    .restart-btn {
+      background: #3e3525;
+      border: 1px solid #c9af7c;
+      color: #f6eedb;
+      padding: 14px 20px;
+      width: 100%;
+      font-size: 1.2rem;
+      border-radius: 60px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 5px 0 #1e1913;
+      transition: all 0.1s;
+    }
+
+    .restart-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #1e1913;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #7a7f8c;
+    }
+
+    @media (max-width: 480px) {
+      .test-container { 
+        padding: 20px 16px; 
+      }
+      h1 { 
+        font-size: 2rem; 
+      }
+      .question-text { 
+        font-size: 1.3rem; 
+      }
+      .option-btn { 
+        padding: 14px 16px; 
+        font-size: 0.95rem; 
+      }
+      .character-name { 
+        font-size: 2.2rem; 
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="test-container">
+  <h1>MBTI·迷途</h1>
+  <div class="subhead">—— 你的禁闭者烙印 ——</div>
+
+  <!-- 测试区域 -->
+  <div id="quizSection">
+    <div class="progress-area">
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 8.33%;"></div>
+      </div>
+      <div class="question-counter" id="counterText">1 / 12</div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-text" id="questionDisplay">面对辛迪加的混乱街区，你更倾向于哪种行动？</div>
+      <div class="options" id="optionsContainer"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn" id="prevBtn" disabled>← 上一题</button>
+      <button class="btn" id="nextBtn">下一题 →</button>
+    </div>
+  </div>
+
+  <!-- 结果区域 -->
+  <div id="resultSection" class="result-panel hidden">
+    <div class="character-name" id="charName"></div>
+    <div class="character-title" id="charTitle"></div>
+    <div class="trait-tags" id="traitTags"></div>
+    <div class="character-desc" id="charDesc"></div>
+    <button class="restart-btn" id="restartBtn">⟳ 重新烙印测试</button>
+  </div>
+
+  <div class="footer-note">MBTI风格 · 无期迷途同人</div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    
+    // 题库数据
+    var questions = [
+      {
+        text: "面对辛迪加的混乱街区，你更倾向于哪种行动？",
+        options: [
+          { text: "制定详细计划，逐步建立秩序", scores: { order: 2, rational: 1, control: 2, aggressive: 0 } },
+          { text: "顺应局势，随机应变，利用混乱", scores: { order: -2, rational: 0, control: -1, aggressive: 1 } },
+          { text: "暗中观察，寻找关键人物结盟", scores: { order: -1, rational: 2, control: 1, aggressive: -1 } },
+          { text: "用绝对武力迅速镇压混乱", scores: { order: 1, rational: -1, control: 1, aggressive: 2 } }
+        ]
+      },
+      {
+        text: "当同伴陷入情绪崩溃时，你会怎么做？",
+        options: [
+          { text: "冷静分析问题，提供解决方案", scores: { order: 0, rational: 2, control: 1, aggressive: 0 } },
+          { text: "先安抚情绪，陪伴共情比道理重要", scores: { order: 0, rational: -2, control: -1, aggressive: -1 } },
+          { text: "保持距离，相信对方自己能走出来", scores: { order: 1, rational: 1, control: 0, aggressive: -1 } },
+          { text: "用行动替对方解决问题", scores: { order: 1, rational: -1, control: 2, aggressive: 1 } }
+        ]
+      },
+      {
+        text: "你更欣赏哪种力量风格？",
+        options: [
+          { text: "绝对的压制与统治力，令人臣服", scores: { order: 2, rational: 1, control: 2, aggressive: 2 } },
+          { text: "诡秘的渗透与操控，无形制敌", scores: { order: -1, rational: 2, control: 1, aggressive: -1 } },
+          { text: "优雅而精准，以最小代价达成目的", scores: { order: 1, rational: 1, control: 1, aggressive: -1 } },
+          { text: "狂野不羁，随心所欲的力量", scores: { order: -2, rational: -2, control: -2, aggressive: 2 } }
+        ]
+      },
+      {
+        text: "在团队中，你通常扮演什么角色？",
+        options: [
+          { text: "发号施令的决策者，喜欢主导", scores: { order: 2, rational: 1, control: 2, aggressive: 2 } },
+          { text: "协调者或执行者，维持团队和谐", scores: { order: 1, rational: -1, control: 0, aggressive: -1 } },
+          { text: "独行侠，但会在关键时刻出手", scores: { order: -1, rational: 1, control: -1, aggressive: 1 } },
+          { text: "幕后智囊，提供策略不抛头露面", scores: { order: 0, rational: 2, control: 1, aggressive: -2 } }
+        ]
+      },
+      {
+        text: "对于规则这两个字的看法？",
+        options: [
+          { text: "规则是秩序的基石，必须遵守", scores: { order: 2, rational: 1, control: 2, aggressive: -1 } },
+          { text: "规则就是用来打破或重塑的", scores: { order: -2, rational: 0, control: -2, aggressive: 2 } },
+          { text: "利用规则为自己服务", scores: { order: 0, rational: 2, control: 1, aggressive: 0 } },
+          { text: "规则由我制定", scores: { order: 1, rational: 1, control: 2, aggressive: 2 } }
+        ]
+      },
+      {
+        text: "你更害怕哪种情况？",
+        options: [
+          { text: "失去对局势的掌控", scores: { order: 1, rational: 1, control: 2, aggressive: 1 } },
+          { text: "被所信赖的人背叛", scores: { order: -1, rational: -2, control: -1, aggressive: -1 } },
+          { text: "自己的存在被遗忘", scores: { order: -2, rational: -1, control: -1, aggressive: 0 } },
+          { text: "无力保护重要的人", scores: { order: 1, rational: -1, control: 0, aggressive: 1 } }
+        ]
+      },
+      {
+        text: "面对仇敌，你会？",
+        options: [
+          { text: "正面击溃，以绝对力量碾压", scores: { order: 1, rational: -1, control: 1, aggressive: 2 } },
+          { text: "隐忍布局，在最致命时刻复仇", scores: { order: -1, rational: 2, control: 2, aggressive: 0 } },
+          { text: "尝试理解对方，可能选择原谅", scores: { order: -1, rational: -2, control: -1, aggressive: -2 } },
+          { text: "交由命运或规则裁决", scores: { order: 2, rational: 1, control: -1, aggressive: -1 } }
+        ]
+      },
+      {
+        text: "哪句话更符合你的人生信条？",
+        options: [
+          { text: "强者制定规则，弱者遵守规则", scores: { order: 2, rational: 1, control: 2, aggressive: 2 } },
+          { text: "我们都在阴沟里，但仍有人仰望星空", scores: { order: -1, rational: -2, control: -2, aggressive: -1 } },
+          { text: "知识就是力量", scores: { order: 1, rational: 2, control: 1, aggressive: -1 } },
+          { text: "自由高于一切", scores: { order: -2, rational: -1, control: -2, aggressive: 1 } }
+        ]
+      },
+      {
+        text: "你的行事风格偏向？",
+        options: [
+          { text: "雷厉风行，说一不二", scores: { order: 2, rational: 1, control: 2, aggressive: 2 } },
+          { text: "灵活变通，顺势而为", scores: { order: -1, rational: 0, control: -2, aggressive: -1 } },
+          { text: "深思熟虑，谋定后动", scores: { order: 1, rational: 2, control: 2, aggressive: -1 } },
+          { text: "随性而为，凭直觉行动", scores: { order: -2, rational: -2, control: -2, aggressive: 0 } }
+        ]
+      },
+      {
+        text: "如果拥有强大的狂厄力量，你会？",
+        options: [
+          { text: "用来建立新秩序，保护想保护的人", scores: { order: 2, rational: 0, control: 2, aggressive: 1 } },
+          { text: "随心所欲，追求自由与真实", scores: { order: -2, rational: -2, control: -2, aggressive: 2 } },
+          { text: "隐藏力量，过普通的生活", scores: { order: 1, rational: 1, control: 0, aggressive: -2 } },
+          { text: "研究力量的本质，追求真理", scores: { order: 0, rational: 2, control: 1, aggressive: -1 } }
+        ]
+      },
+      {
+        text: "你更认同哪种关系？",
+        options: [
+          { text: "利益与信念的牢固同盟", scores: { order: 1, rational: 2, control: 1, aggressive: 1 } },
+          { text: "灵魂共鸣、无需言语的羁绊", scores: { order: -1, rational: -2, control: -1, aggressive: -1 } },
+          { text: "互相尊重、保持距离的独立个体", scores: { order: 1, rational: 1, control: -1, aggressive: -1 } },
+          { text: "支配与服从的明确关系", scores: { order: 2, rational: -1, control: 2, aggressive: 2 } }
+        ]
+      },
+      {
+        text: "在MBTI测试中你更像？",
+        options: [
+          { text: "TJ类型 (理性判断，计划控)", scores: { order: 2, rational: 2, control: 2, aggressive: 1 } },
+          { text: "FP类型 (感性随性，自由魂)", scores: { order: -2, rational: -2, control: -2, aggressive: -1 } },
+          { text: "TP类型 (理性分析，灵活变通)", scores: { order: 0, rational: 2, control: -1, aggressive: 0 } },
+          { text: "FJ类型 (感性关怀，重视和谐)", scores: { order: 1, rational: -2, control: 1, aggressive: -2 } }
+        ]
+      }
+    ];
+
+    // 角色库
+    var characterMap = [
+      { order:1, rational:1, control:1, aggressive:1, name:'卓娅', title:'军团 · 军团长', 
+        desc:'你是天生的领袖，秩序与力量的信徒。如同卓娅，用铁腕与意志统率军团，追求绝对的强大与掌控。理性且锋芒毕露，在辛迪加的废墟上重建规则。',
+        tags:['#秩序','#领袖','#铁血','#ESTJ'] },
+      { order:1, rational:1, control:1, aggressive:-1, name:'兰利', title:'第九机关 · 幕后之手',
+        desc:'你冷静缜密，习惯在幕后布局。如同兰利长官，理性而克制，以规则为武器，不动声色地清扫障碍。秩序对你而言是精密的棋局。',
+        tags:['#谋略','#克制','#INTJ','#秩序维护者'] },
+      { order:1, rational:-1, control:1, aggressive:1, name:'切尔西伯爵', title:'奎恩集团 · 优雅的支配者',
+        desc:'你兼具贵族的优雅与强烈的支配欲。像切尔西，感性中带着不容置疑的控制力，用财富与魅力让世界按你的节奏运转。',
+        tags:['#支配','#魅力','#ENFJ','#华丽'] },
+      { order:1, rational:-1, control:-1, aggressive:-1, name:'艾恩', title:'MBCC · 温柔的医者',
+        desc:'你内心温柔，重视人情与羁绊。和艾恩一样，在混乱中坚守医者仁心，秩序对你来说是守护同伴的承诺。随和却坚韧。',
+        tags:['#治愈','#守护','#ISFJ','#温柔'] },
+      { order:-1, rational:1, control:1, aggressive:1, name:'橡木匣', title:'暗影中的裁决者',
+        desc:'你信奉混沌中的个人正义，理性而危险。如同橡木匣，以杀止杀，用极端手段贯彻自己的法则。锋芒毕露，无人能够束缚。',
+        tags:['#独行','#裁决','#ENTJ','#反英雄'] },
+      { order:-1, rational:1, control:-1, aggressive:-1, name:'卡米利安', title:'心理 · 观测者',
+        desc:'你冷静抽离，擅长分析与适应。像卡米利安，在混沌中保持理性观察，不轻易显露锋芒，却洞悉一切心理。自由而深邃。',
+        tags:['#观察者','#理性','#INTP','#疏离'] },
+      { order:-1, rational:-1, control:1, aggressive:-1, name:'海拉', title:'暴躁 · 生存者',
+        desc:'你外表暴躁，内心却重视伙伴。如同海拉，在无序的世界里用激烈的方式保护珍视之人。感性冲动，但拥有顽强的生命力。',
+        tags:['#暴躁','#重情','#ESFP','#生存'] },
+      { order:-1, rational:-1, control:-1, aggressive:1, name:'白逸', title:'独行侠 · 浪客',
+        desc:'你自由不羁，讨厌束缚，行事全凭心意。和白逸一样，在混沌中活得潇洒恣意，锋芒与慵懒并存，是让人捉摸不透的风。',
+        tags:['#自由','#不羁','#ESTP','#浪子'] },
+      { order:1, rational:1, control:1, aggressive:-1, name:'瑟琳', title:'不朽的观星者',
+        desc:'你如同瑟琳，在秩序中追寻永恒的真理。理性而沉静，以星辰为引，用知识构建属于自己的宇宙。内敛的锋芒藏于深邃的眼眸之后。',
+        tags:['#观星','#学者','#秩序','#INTJ'] },
+      { order:-1, rational:-1, control:-1, aggressive:1, name:'安吉尔', title:'断罪之刃 · 狂信者',
+        desc:'你与安吉尔共鸣，在混沌中挥舞信仰之刃。感性而狂热，以战斗为祈祷，锋芒毕露只为践行心中的正义。',
+        tags:['#狂信','#战斗','#混沌','#ESFP'] },
+      { order:-1, rational:1, control:1, aggressive:1, name:'蓝鹫', title:'巢穴 · 情报帝王',
+        desc:'你像蓝鹫一样，在混乱中编织信息的罗网。理性而狡猾，掌控着无数秘密，用智慧与手腕在黑暗中称王。',
+        tags:['#情报','#阴谋','#掌控','#ENTJ'] },
+      { order:1, rational:1, control:-1, aggressive:-1, name:'000', title:'原型机 · 逻辑闭环',
+        desc:'你如同000，在秩序中遵循绝对逻辑。理性是你的唯一语言，随性只是精密计算后的表象。内敛而高效，如同完美的机械。',
+        tags:['#逻辑','#机械','#秩序','#INTP'] },
+      { order:1, rational:-1, control:1, aggressive:-1, name:'哈梅尔', title:'不朽的舞者',
+        desc:'你用艺术与感性治愈世界，如同哈梅尔。在秩序中舞动，用温柔的力量掌控舞台，内敛的锋芒化作无声的守护。',
+        tags:['#艺术','#治愈','#秩序','#INFJ'] },
+      { order:-1, rational:1, control:-1, aggressive:1, name:'诺克斯', title:'死神 · 收割者',
+        desc:'你与诺克斯相似，混沌中保持绝对的理性。随性而致命，锋芒如镰刀般收割一切阻碍，是游走于规则之外的死神。',
+        tags:['#死神','#收割','#混沌','#ISTP'] },
+      { order:1, rational:-1, control:-1, aggressive:1, name:'艾瑞尔', title:'乐园 · 引导者',
+        desc:'你如同艾瑞尔，在秩序中追寻自由与快乐。感性而活泼，锋芒毕露却不带恶意，只想带领大家找到心中的乐园。',
+        tags:['#乐园','#引导','#自由','#ENFP'] }
+    ];
+
+    // 获取DOM元素
+    var quizSection = document.getElementById('quizSection');
+    var resultSection = document.getElementById('resultSection');
+    var questionDisplay = document.getElementById('questionDisplay');
+    var optionsDiv = document.getElementById('optionsContainer');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var counterText = document.getElementById('counterText');
+    var progressFill = document.getElementById('progressFill');
+    var restartBtn = document.getElementById('restartBtn');
+    var charName = document.getElementById('charName');
+    var charTitle = document.getElementById('charTitle');
+    var charDesc = document.getElementById('charDesc');
+    var traitTags = document.getElementById('traitTags');
+
+    var currentIndex = 0;
+    var totalQ = questions.length;
+    var answers = new Array(totalQ).fill(null);
+
+    // 渲染题目
+    function renderQuestion(index) {
+      var q = questions[index];
+      questionDisplay.textContent = q.text;
+      
+      var html = '';
+      for (var i = 0; i < q.options.length; i++) {
+        var opt = q.options[i];
+        var isSelected = (answers[index] === i);
+        var selectedStyle = isSelected ? 'style="background: #3f5068; border-color: #dbb86a;"' : '';
+        html += '<button class="option-btn" data-opt-index="' + i + '" ' + selectedStyle + '>' + opt.text + '</button>';
+      }
+      optionsDiv.innerHTML = html;
+      
+      var btns = optionsDiv.querySelectorAll('.option-btn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].addEventListener('click', function(e) {
+          var optIndex = parseInt(this.getAttribute('data-opt-index'));
+          selectOption(index, optIndex);
+        });
+      }
+      
+      updateNavAndProgress(index);
+    }
+
+    function selectOption(qIndex, optIndex) {
+      answers[qIndex] = optIndex;
+      var btns = optionsDiv.querySelectorAll('.option-btn');
+      for (var i = 0; i < btns.length; i++) {
+        if (i === optIndex) {
+          btns[i].style.background = '#3f5068';
+          btns[i].style.borderColor = '#dbb86a';
+        } else {
+          btns[i].style.background = '#252e40';
+          btns[i].style.borderColor = '#5b4d38';
+        }
+      }
+      updateNavAndProgress(qIndex);
+    }
+
+    function updateNavAndProgress(index) {
+      counterText.textContent = (index + 1) + ' / ' + totalQ;
+      progressFill.style.width = ((index + 1) / totalQ * 100) + '%';
+      prevBtn.disabled = (index === 0);
+      nextBtn.textContent = (index === totalQ - 1) ? '🔮 查看烙印' : '下一题 →';
+    }
+
+    function calculateDimensions() {
+      var scores = { order: 0, rational: 0, control: 0, aggressive: 0 };
+      for (var i = 0; i < totalQ; i++) {
+        var ansIdx = answers[i];
+        if (ansIdx === null) continue;
+        var selected = questions[i].options[ansIdx].scores;
+        scores.order += selected.order || 0;
+        scores.rational += selected.rational || 0;
+        scores.control += selected.control || 0;
+        scores.aggressive += selected.aggressive || 0;
+      }
+      return scores;
+    }
+
+    function matchCharacter(scores) {
+      var sign = function(v) { return v >= 0 ? 1 : -1; };
+      var o = sign(scores.order);
+      var r = sign(scores.rational);
+      var c = sign(scores.control);
+      var a = sign(scores.aggressive);
+      
+      var matched = null;
+      for (var i = 0; i < characterMap.length; i++) {
+        var ch = characterMap[i];
+        if (ch.order === o && ch.rational === r && ch.control === c && ch.aggressive === a) {
+          matched = ch;
+          break;
+        }
+      }
+      
+      if (!matched) {
+        var best = characterMap[0];
+        var maxMatch = 0;
+        for (var j = 0; j < characterMap.length; j++) {
+          var ch2 = characterMap[j];
+          var m = 0;
+          if (ch2.order === o) m++;
+          if (ch2.rational === r) m++;
+          if (ch2.control === c) m++;
+          if (ch2.aggressive === a) m++;
+          if (m > maxMatch) {
+            maxMatch = m;
+            best = ch2;
+          }
+        }
+        matched = best;
+      }
+      return matched;
+    }
+
+    function showResult() {
+      var scores = calculateDimensions();
+      var character = matchCharacter(scores);
+      charName.textContent = character.name;
+      charTitle.textContent = character.title;
+      charDesc.textContent = character.desc;
+      
+      traitTags.innerHTML = '';
+      var tags = character.tags || [];
+      for (var i = 0; i < tags.length; i++) {
+        var span = document.createElement('span');
+        span.className = 'tag';
+        span.textContent = tags[i];
+        traitTags.appendChild(span);
+      }
+      
+      quizSection.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+    }
+
+    function restartTest() {
+      answers = new Array(totalQ).fill(null);
+      currentIndex = 0;
+      resultSection.classList.add('hidden');
+      quizSection.classList.remove('hidden');
+      renderQuestion(0);
+    }
+
+    // 事件绑定
+    prevBtn.addEventListener('click', function() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion(currentIndex);
+      }
+    });
+    
+    nextBtn.addEventListener('click', function() {
+      if (answers[currentIndex] === null) {
+        alert('请先选择一个选项，感受你的狂厄倾向。');
+        return;
+      }
+      if (currentIndex === totalQ - 1) {
+        for (var i = 0; i < answers.length; i++) {
+          if (answers[i] === null) {
+            alert('还有题目未作答，请返回完成。');
+            return;
+          }
+        }
+        showResult();
+      } else {
+        currentIndex++;
+        renderQuestion(currentIndex);
+      }
+    });
+    
+    restartBtn.addEventListener('click', restartTest);
+    
+    // 初始化
+    renderQuestion(0);
+    
+  })();
+</script>
+</body>
+</html>
